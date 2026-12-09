@@ -20,6 +20,10 @@ targets:
       path: HelloTestFlight/Info.plist
       properties:
         CFBundleDisplayName: Hello TF
+        # XcodeGen defaults these to literal "1.0"/"1"; point them at the build
+        # settings so CI's build number reaches the app and TestFlight.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
