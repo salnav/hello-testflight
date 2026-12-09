@@ -16,57 +16,37 @@ to TestFlight. Then it comments on the PR when the build is ready on your phone.
 
 Merges to `main` build the same way and are labeled `main @ <commit>`.
 
-## One-time setup (all doable on an iPhone)
+## One-time setup (on an iPhone, about 5 minutes)
 
-Some Apple pages work better if you tap **aA → Request Desktop Website** in Safari.
+You need an Apple Developer Program membership. Use Safari; if a page looks cramped,
+tap **aA → Request Desktop Website**.
 
-### Apple
+1. **Create an API key.** Go to appstoreconnect.apple.com → *Users and Access* →
+   *Integrations* → *App Store Connect API* → *Team Keys* → **+**. Name it `GitHub CI`,
+   give it **Admin** access, and generate it.
+   - Note the **Key ID** and the **Issuer ID**.
+   - **Download** the .p8 file. Apple only lets you download it once.
+2. **Add the key to GitHub.** In the Files app, rename `AuthKey_XXXX.p8` to `.txt`, open
+   it, and copy all the text. Then go to github.com → this repo → *Settings* →
+   *Secrets and variables* → *Actions* → **New repository secret**:
+   - **Name:** `ASC_KEY_P8`
+   - **Value:** the copied text, including the BEGIN and END lines
 
-1. **Join the Apple Developer Program.** Use the *Apple Developer* app: Account → Enroll.
-   It costs $99/year, and approval can take up to 48 hours.
-2. **Find your Team ID.** Go to developer.apple.com/account → *Membership details* →
-   **Team ID**. It is 10 characters, like `AB12CD34EF`.
-3. **Register a bundle ID.** Go to developer.apple.com/account/resources/identifiers →
-   **+** → *App IDs* → *App*. Pick *Explicit* and enter something unique, like
-   `com.yourname.hellotf`. You don't need any capabilities.
-4. **Create the app.** Go to appstoreconnect.apple.com → *Apps* → **+** → *New App*.
-   Choose iOS, any name that isn't already taken on the App Store, the bundle ID from
-   step 3, any SKU, and Full Access.
-5. **Create an API key.** In App Store Connect, go to *Users and Access* → *Integrations*
-   → *App Store Connect API* → *Team Keys*. Tap *Request Access* first if Apple asks.
-   Generate a key named `GitHub CI` with **Admin** access. Admin is needed so the build
-   can create signing certificates. Then:
-   - Write down the **Issuer ID** (above the table) and the **Key ID**.
-   - **Download the .p8 file.** Apple only lets you download it once.
-6. **Set up TestFlight testers.** Open the app in App Store Connect → *TestFlight* →
-   *Internal Testing* → **+**. Name the group, turn on **automatic distribution**, and
-   add yourself. Install the **TestFlight** app from the App Store.
+   Then delete the file from your phone.
+3. **Add the Key ID and Issuer ID.** These are identifiers, not secrets. Add them on the
+   same page's **Variables** tab as `ASC_KEY_ID` and `ASC_ISSUER_ID`, or just send them
+   to Claude to add.
+4. **Run a build once.** It registers the app ID `com.salnav.hellotf` for you, then
+   stops and asks for step 5.
+5. **Create the app record.** Apple's API can't do this part. In App Store Connect, go to
+   *Apps* → **+** → *New App*. Choose iOS, any name that isn't already taken, bundle ID
+   `com.salnav.hellotf`, and any SKU. Then re-run the build.
+6. Install the **TestFlight** app.
 
-### GitHub
+The workflow handles everything else: your Team ID, the TestFlight tester group with you
+in it, signing, build numbers and labels.
 
-Go to the repo → *Settings* → *Secrets and variables* → *Actions*.
-
-Under **Secrets**, add:
-
-| Name | Value |
-| --- | --- |
-| `ASC_KEY_ID` | The Key ID from step 5 |
-| `ASC_ISSUER_ID` | The Issuer ID from step 5 |
-| `ASC_KEY_P8` | The whole text of the .p8 file, including the `-----BEGIN…` and `-----END…` lines |
-| `APPLE_TEAM_ID` | The Team ID from step 2 |
-
-Under **Variables**, add:
-
-| Name | Value |
-| --- | --- |
-| `BUNDLE_ID` | The bundle ID from step 3 |
-
-**To copy the .p8 text on iPhone:** open the Files app → *Downloads*. Long-press
-`AuthKey_XXXX.p8` → *Rename* → change the ending to `.txt`. Open the file, select all
-the text, and copy it.
-
-Once everything is set, open the PR's *Checks* tab and re-run the failed job. You can
-also just push a new commit.
+To use a different bundle ID, set a `BUNDLE_ID` repository variable.
 
 ## Cost
 
