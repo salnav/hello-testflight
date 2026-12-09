@@ -18,9 +18,10 @@ permissions:
 
 env:
   BUNDLE_ID: ${{ vars.BUNDLE_ID || 'com.salnav.hellotf' }}
-  # Key ID and Issuer ID are identifiers, not secrets: either kind of repo setting works.
-  ASC_KEY_ID: ${{ vars.ASC_KEY_ID || secrets.ASC_KEY_ID }}
-  ASC_ISSUER_ID: ${{ vars.ASC_ISSUER_ID || secrets.ASC_ISSUER_ID }}
+  # Key ID and Issuer ID are identifiers, not secrets (useless without the
+  # ASC_KEY_P8 secret). Repo variables/secrets with these names override them.
+  ASC_KEY_ID: ${{ vars.ASC_KEY_ID || secrets.ASC_KEY_ID || '544ST5BL89' }}
+  ASC_ISSUER_ID: ${{ vars.ASC_ISSUER_ID || secrets.ASC_ISSUER_ID || '1ec313b4-b8b7-4730-809b-cbe239003e31' }}
 
 jobs:
   # Cheap Linux job: registers the bundle ID, finds the Team ID, checks the app

@@ -34,7 +34,7 @@ tap **aA → Request Desktop Website**.
 
    Then delete the file from your phone.
 3. **Add the Key ID and Issuer ID.** These are identifiers, not secrets. Add them on the
-   same page's **Variables** tab as `ASC_KEY_ID` and `ASC_ISSUER_ID`, or just send them
+   same page's **Variables** tab as `ASC_KEY_ID` and `ASC_ISSUER_ID`. (This repo already has them in the workflow file.) You can also send them
    to Claude to add.
 4. **Run a build once.** It registers the app ID `com.salnav.hellotf` for you, then
    stops and asks for step 5.
